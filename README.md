@@ -2,9 +2,16 @@
 
 A small, dependency-free REST service that answers employee questions from the fictional policy documents in `policies/`. Answers use policy evidence and include document IDs, section numbers, and exact source quotes. When the policies do not cover a topic, the service returns a refusal with no citations.
 
-## Setup and run
+## Installation
 
-Requires Python 3.10 or newer. No packages or API keys are needed.
+Requires Python 3.10 or newer. The service uses only Python's standard library, so there are no packages or API keys to install.
+
+```sh
+git clone https://github.com/daintysteph/Company-Policy-Q-A-Assistant-.git
+cd Company-Policy-Q-A-Assistant-
+```
+
+## Run the service
 
 ```sh
 python3 server.py
