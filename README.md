@@ -25,6 +25,42 @@ curl -X POST http://localhost:8000/ask \
   -d '{"question":"How many days of annual leave do I get after my probation ends?"}'
 ```
 
+## Architecture
+
+```mermaid
+flowchart LR
+    Q[Employee question] --> API[POST /ask]
+    API --> R[Local section retriever]
+    P[(Markdown policy files)] --> R
+    R --> A[Grounded answer rules]
+    A --> C[Answer with exact quotes and citations]
+    A -->|No supporting policy evidence| F[Refusal with no citations]
+    C --> API
+    F --> API
+```
+
+The service loads numbered policy sections at startup. Retrieval uses local keyword overlap and synonyms; answer rules cite matching source text, while unsupported questions receive a refusal. There is no external model or database.
+
+## Reviewer quick start
+
+From a terminal, run:
+
+```sh
+git clone https://github.com/daintysteph/Company-Policy-Q-A-Assistant-.git
+cd Company-Policy-Q-A-Assistant-
+python3 --version  # requires Python 3.10+
+python3 server.py
+```
+
+In a second terminal, from the project directory, verify the service and run the 15-question evaluation:
+
+```sh
+curl http://localhost:8000/health
+python3 evaluate.py
+```
+
+`evaluate.py` writes the results to `results.csv`. No package installation, API key, or database setup is required.
+
 The supplied contract is in [`API_CONTRACT.md`](API_CONTRACT.md). The questions and policy source files are included in [`test_questions.csv`](test_questions.csv) and [`policies/`](policies/).
 
 ## Models and design
